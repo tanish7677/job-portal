@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if job else 'Post' }} Job{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8"><div class="card shadow-sm"><div class="card-body p-4">
+  <h3 class="mb-3">{{ 'Edit job' if job else 'Post a new job' }}</h3>
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Job title *</label><input name="title" class="form-control" value="{{ job.title if job }}" required></div>
+      <div class="col-md-6"><label class="form-label">Company *</label><input name="company" class="form-control" value="{{ job.company if job }}" required></div>
+      <div class="col-md-4"><label class="form-label">Location *</label><input name="location" class="form-control" value="{{ job.location if job }}" required></div>
+      <div class="col-md-4"><label class="form-label">Salary</label><input name="salary" class="form-control" value="{{ job.salary if job and job.salary }}"></div>
+      <div class="col-md-4"><label class="form-label">Category *</label>
+        <select name="category" class="form-select">{% for c in categories %}<option {{ 'selected' if job and job.category==c }}>{{ c }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label">Description *</label><textarea name="description" rows="6" class="form-control" required>{{ job.description if job }}</textarea></div>
+    </div>
+    <button class="btn btn-primary mt-3">Save</button>
+  </form>
+</div></div></div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<h3 class="mb-3">My applications</h3>
+<div class="card shadow-sm"><table class="table mb-0 align-middle">
+  <thead><tr><th>Job</th><th>Company</th><th>Applied</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for a in apps %}
+    <tr><td><a href="{{ url_for('job_detail', job_id=a.job_id) }}">{{ a.job.title }}</a></td><td>{{ a.job.company }}</td>
+        <td>{{ a.created_at.strftime('%d %b %Y') }}</td>
+        <td><span class="badge bg-{{ 'success' if a.status=='Accepted' else 'danger' if a.status=='Rejected' else 'secondary' }}">{{ a.status }}</span></td></tr>
+  {% else %}<tr><td colspan="4" class="text-center text-muted py-4">You haven't applied to any jobs yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

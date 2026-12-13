@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Applicants{% endblock %}
+{% block content %}
+<a href="{{ url_for('employer_dashboard') }}" class="small">← Back</a>
+<h3 class="my-3">Applicants for {{ job.title }}</h3>
+{% for a in job.applications %}
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between">
+    <div><strong>{{ a.applicant.name }}</strong> · {{ a.applicant.email }}<br><small class="text-muted">{{ a.created_at.strftime('%d %b %Y') }}</small></div>
+    <span class="badge align-self-start bg-{{ 'success' if a.status=='Accepted' else 'danger' if a.status=='Rejected' else 'secondary' }}">{{ a.status }}</span>
+  </div>
+  {% if a.cover_letter %}<p class="mt-2 mb-2" style="white-space: pre-line">{{ a.cover_letter }}</p>{% endif %}
+  <form class="d-inline" method="post" action="{{ url_for('set_status', app_id=a.id, status='Accepted') }}"><button class="btn btn-sm btn-success">Accept</button></form>
+  <form class="d-inline" method="post" action="{{ url_for('set_status', app_id=a.id, status='Rejected') }}"><button class="btn btn-sm btn-danger">Reject</button></form>
+</div></div>
+{% else %}<div class="alert alert-info">No applications yet.</div>
+{% endfor %}
+{% endblock %}

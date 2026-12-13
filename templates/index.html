@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero p-4 p-md-5 mb-4 rounded text-white">
+  <h1 class="fw-bold">Find your next job</h1>
+  <p class="lead mb-4">Search listings by keyword, location, category or company.</p>
+  <form class="row g-2" method="get">
+    <div class="col-md-3"><input class="form-control" name="q" placeholder="Keyword" value="{{ args.get('q','') }}"></div>
+    <div class="col-md-2"><input class="form-control" name="location" placeholder="Location" value="{{ args.get('location','') }}"></div>
+    <div class="col-md-2">
+      <select class="form-select" name="category">
+        <option value="">All categories</option>
+        {% for c in categories %}<option {{ 'selected' if args.get('category')==c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3"><input class="form-control" name="company" placeholder="Company" value="{{ args.get('company','') }}"></div>
+    <div class="col-md-2 d-grid"><button class="btn btn-warning fw-semibold">Search</button></div>
+  </form>
+</div>
+
+{% if not jobs.items %}<div class="alert alert-info">No jobs match your search.</div>{% endif %}
+<div class="row g-3">
+{% for job in jobs.items %}
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm job-card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <h5 class="card-title mb-1"><a class="stretched-link text-decoration-none" href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h5>
+          <span class="badge bg-primary-subtle text-primary align-self-start">{{ job.category }}</span>
+        </div>
+        <div class="text-muted mb-2">{{ job.company }} · 📍 {{ job.location }}</div>
+        <p class="card-text small">{{ job.description[:120] }}{{ '…' if job.description|length > 120 }}</p>
+        <div class="fw-semibold text-success">{{ job.salary or 'Salary not disclosed' }}</div>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+{% if jobs.pages > 1 %}
+<nav class="mt-4"><ul class="pagination justify-content-center">
+  {% for p in range(1, jobs.pages + 1) %}
+    <li class="page-item {{ 'active' if p == jobs.page }}">
+      <a class="page-link" href="{{ url_for('index', page=p, q=args.get('q',''), location=args.get('location',''), category=args.get('category',''), company=args.get('company','')) }}">{{ p }}</a>
+    </li>
+  {% endfor %}
+</ul></nav>
+{% endif %}
+{% endblock %}

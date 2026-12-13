@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Remote Jobs{% endblock %}
+{% block content %}
+<h3>Remote jobs <small class="text-muted fs-6">via Remotive API</small></h3>
+<form class="row g-2 my-3" method="get"><div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="e.g. python, data, design"></div>
+  <div class="col-auto"><button class="btn btn-primary">Search</button></div></form>
+{% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+<div class="row g-3">
+{% for j in jobs %}
+  <div class="col-md-6"><div class="card h-100 shadow-sm"><div class="card-body">
+    <h5>{{ j.title }}</h5>
+    <div class="text-muted mb-2">{{ j.company_name }} · {{ j.candidate_required_location }}</div>
+    <span class="badge bg-info text-dark">{{ j.category }}</span> <span class="small text-success">{{ j.salary }}</span>
+    <div class="mt-3"><a class="btn btn-sm btn-outline-primary" href="{{ j.url }}" target="_blank" rel="noopener">View &amp; apply ↗</a></div>
+  </div></div></div>
+{% endfor %}
+</div>
+{% endblock %}
